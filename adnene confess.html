@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Come Back to Me 🖤</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink:#ff4da6;
+  --black:#0b0b10;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:'Nunito', sans-serif;
+}
+
+body{
+  margin:0;
+  background:var(--black);
+  color:#fff;
+  overflow:hidden;
+}
+
+/* 🖤 Floating broken hearts */
+.hearts{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+}
+
+.heart{
+  position:absolute;
+  bottom:-40px;
+  width:18px;
+  height:18px;
+  background:rgba(255,255,255,0.18);
+  clip-path: polygon(
+    50% 0%,
+    62% 14%,
+    76% 14%,
+    88% 26%,
+    88% 40%,
+    50% 78%,
+    12% 40%,
+    12% 26%,
+    24% 14%,
+    38% 14%
+  );
+  animation: float 12s linear infinite;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(0) rotate(0deg);
+    opacity:0;
+  }
+  to{
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:1;
+  }
+}
+
+/* 🖤 Layout */
+.container{
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.card{
+  background:rgba(0,0,0,0.75);
+  border:2px solid var(--pink);
+  border-radius:26px;
+  padding:40px 30px;
+  max-width:430px;
+  text-align:center;
+  box-shadow:0 0 35px rgba(255,77,166,0.35);
+}
+
+h1{
+  font-family:'Playfair Display', serif;
+  color:var(--pink);
+  margin-bottom:12px;
+}
+
+p{
+  opacity:0.9;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+
+img{
+  width:220px;
+  margin:18px 0;
+  border-radius:16px;
+}
+
+/* 💗 Buttons */
+.buttons{
+  position:relative;
+  height:90px;
+}
+
+button{
+  padding:14px 30px;
+  border-radius:30px;
+  font-size:1.1rem;
+  border:none;
+  cursor:pointer;
+  transition:0.3s ease;
+}
+
+#yes{
+  background:var(--pink);
+  color:#000;
+  box-shadow:0 0 15px var(--pink);
+}
+
+#yes:hover{
+  transform:scale(1.12);
+}
+
+#no{
+  background:#111;
+  color:#fff;
+  position:absolute;
+}
+
+/* 🎉 Confetti */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* 🖤 Ending */
+#ending{
+  display:none;
+}
+
+/* ✨ Watermark */
+.watermark{
+  position:fixed;
+  bottom:12px;
+  right:16px;
+  font-size:0.85rem;
+  letter-spacing:1px;
+  color:rgba(255,77,166,0.45);
+  font-family:'Playfair Display', serif;
+  pointer-events:none;
+  user-select:none;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+  <!-- First screen -->
+  <div class="card" id="card">
+    <h1>Hey… 🖤</h1>
+
+    <p>
+      No matter how far apart we are... just know that you are all my thoughts
+    </p>
+
+    <!-- 🐈 Cat holding flower -->
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="cat holding flower">
+
+    <p>Would you give us another chance?</p>
+
+    <div class="buttons">
+      <button id="yes">Yes 💗</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <!-- Ending screen -->
+  <div class="card" id="ending">
+    <h1>Us again 🖤💗</h1>
+
+    <p>I promise I will never leave you again.</p>
+
+    <!-- Happy spooky couple -->
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="happy spooky couple">
+  </div>
+
+</div>
+
+<!-- 🖤 Watermark -->
+<div class="watermark">adnenedev</div>
+
+<script>
+/* 🖤 Create floating hearts */
+const hearts = document.getElementById('hearts');
+
+for(let i = 0; i < 45; i++){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.style.left = Math.random() * 100 + '%';
+  h.style.animationDuration = (8 + Math.random() * 8) + 's';
+  h.style.transform = `scale(${0.5 + Math.random()})`;
+  hearts.appendChild(h);
+}
+
+/* 🏃‍♀️ No button escapes */
+const noBtn = document.getElementById('no');
+
+noBtn.addEventListener('mouseenter', () => {
+  const x = Math.random() * 220 - 110;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+/* 💗 Yes button */
+document.getElementById('yes').addEventListener('click', () => {
+  document.getElementById('card').style.display = 'none';
+  document.getElementById('ending').style.display = 'block';
+  launchConfetti();
+});
+
+/* 🎉 Confetti effect */
+function launchConfetti(){
+  for(let i = 0; i < 140; i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + '%';
+    c.style.background = Math.random() > 0.5 ? '#ff4da6' : '#000';
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
